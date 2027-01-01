@@ -26,9 +26,10 @@ namespace OniDehydratorPlumbing
     {
         private static void Postfix(BuildingDef __result)
         {
-            // These are enough for the game to draw the port and to require a pipe on it.
+            // These are enough for the game to draw the port and to require a pipe on it. The gas
+            // input shares this cell, which works as gas and liquid pipes are separate layers.
             __result.OutputConduitType = ConduitType.Liquid;
-            __result.UtilityOutputOffset = new CellOffset(1, 0);
+            __result.UtilityOutputOffset = new CellOffset(-1, 0);
 
             // The game's description says that water ends up on the floor. Replaced here, as
             // buildings load after the game's text, which would otherwise overwrite this.
