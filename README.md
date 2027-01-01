@@ -5,8 +5,9 @@ longer spills 6 kg of water on the kitchen floor.
 
 **What changes:**
 
-- The Dehydrator has a liquid output port on its bottom left cell, shared with the gas input. The
-  water from each batch goes into it as soon as the batch finishes, at 95 °C.
+- The Dehydrator has a liquid output port on its bottom middle cell, shared with the automation
+  port. The water from each batch goes into it as soon as the batch finishes, at 95 °C. A liquid
+  bridge centred on the port stays within the building's width.
 - Like other plumbed buildings, it needs a pipe on that port. Without one, or while the pipe at the
   port is full, it does not cook. **Dehydrators already in a colony stop until they are plumbed.**
 - Emptying it yields only the food.
