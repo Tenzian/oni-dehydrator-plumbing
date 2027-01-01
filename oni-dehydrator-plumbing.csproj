@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- The game's own assemblies reference netstandard 2.1 (Unity 6 default API profile). -->
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>DehydratorPlumbing</AssemblyName>
+    <RootNamespace>OniDehydratorPlumbing</RootNamespace>
+    <Nullable>disable</Nullable>
+    <OniManaged Condition="'$(OniManaged)' == ''">D:\Games\Steam\steamapps\common\OxygenNotIncluded\OxygenNotIncluded_Data\Managed</OniManaged>
+    <!-- Dev mods are not auto-disabled by the game after a crash, unlike Steam ones. -->
+    <ModDir>$(USERPROFILE)\Documents\Klei\OxygenNotIncluded\mods\Dev\$(MSBuildProjectName)</ModDir>
+  </PropertyGroup>
+
+  <!-- Private=false: the game already ships these, so they must not be copied next to the mod. -->
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(OniManaged)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- The game's Debug logger and KMonoBehaviour live here. -->
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(OniManaged)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- The game's own Harmony (2.4.2), so there is no NuGet dependency. -->
+    <Reference Include="0Harmony">
+      <HintPath>$(OniManaged)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(OniManaged)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="DeployToDevMods" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\mod.yaml;$(MSBuildProjectDirectory)\mod_info.yaml"
+          DestinationFolder="$(ModDir)" />
+    <Message Importance="high" Text="Deployed to $(ModDir)" />
+  </Target>
+
+</Project>
